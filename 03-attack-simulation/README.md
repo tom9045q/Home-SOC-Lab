@@ -37,7 +37,7 @@ hydra -l lp01 -P rockyou.txt ssh://192.168.1.154 -t 4 -V
 
 ## Detection
 
-Wazuh caught it within seconds. Alert count jumped from 36 baseline alerts to 197, with **131 authentication failures** — compared to zero before the attack started.
+Wazuh caught it within seconds. Alert count jumped from 71 baseline alerts to 197 (both in the last 24 hours view), with **131 authentication failures** — compared to zero before the attack started.
 
 <img width="1919" height="1079" alt="Wazuh baseline before the attack" src="https://github.com/user-attachments/assets/a0174052-8b85-4317-8260-398af0e67d08" />
 
