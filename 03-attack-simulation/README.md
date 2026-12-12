@@ -76,8 +76,8 @@ I clicked into a raw alert in the Wazuh Events tab to confirm the source. Here's
 
 A few things stood out during the investigation:
 
-- All 131 failures hit at **identical timestamps** — that's not a human mistyping a password, that's an automated tool firing parallel connections simultaneously
-- 131 failures vs. 13 successes is an abnormal ratio — legitimate users don't fail that many times in seconds
+- The failures landed within the same few seconds, many with **identical timestamps** — that's not a human mistyping a password, that's an automated tool firing parallel connections simultaneously
+- 131 failures in a few seconds is not normal — legitimate users don't fail that many times that fast
 - Every single failure came from **one source IP** — a real distributed attack would come from many IPs to avoid detection
 - `d01` was already defending itself — SSH's `MaxAuthTries` was kicking Hydra's connections before it could get through many attempts, which showed up in Hydra's output as "Connection reset by peer"
 
