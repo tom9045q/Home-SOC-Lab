@@ -18,11 +18,11 @@ Wazuh is monitoring d01 itself right now through its own agent (agent.name: d01,
 agent.id: 000). Rootcheck, file integrity monitoring, and log analysis are all active 
 as part of the default install.
 
-## Planned additions
+## Attacker machine
 
-Kali Linux VM - will act as an attacker machine to generate real attack traffic for 
-Wazuh to detect, instead of just watching d01 monitor itself. Once this is up, agent 
-coverage will expand beyond just the SIEM host.
+The SSH brute force simulation was run from a Windows 11 PC using WSL2 (Ubuntu) on the 
+same home network. Next step is adding a Windows endpoint with its own Wazuh agent so 
+coverage goes beyond just the SIEM host.
 
 ## Why this setup
 
