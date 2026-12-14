@@ -1,9 +1,9 @@
-# SSH Brute Force Attack — Incident Investigation
+# SSH Brute Force Attack: Incident Investigation
 
 **Date:** July 1-2, 2026  
 **Analyst:** Thomas Marvin  
 **Severity:** Medium  
-**Status:** Resolved — Attack Unsuccessful
+**Status:** Resolved, attack unsuccessful
 
 
 
@@ -23,10 +23,10 @@ I simulated an SSH brute force attack using Hydra v9.6 from the attacker machine
 hydra -l lp01 -P rockyou.txt ssh://192.168.1.154 -t 4 -V
 ```
 
-- `-l lp01` — target username
-- `-P rockyou.txt` — password wordlist
-- `-t 4` — 4 parallel threads
-- `-V` — verbose, show every attempt
+- `-l lp01`: target username
+- `-P rockyou.txt`: password wordlist
+- `-t 4`: 4 parallel threads
+- `-V`: verbose, show every attempt
 
 <img width="962" height="1079" alt="Attacker machine confirming it can reach d01 (ping)" src="https://github.com/user-attachments/assets/594c203f-b06b-4826-9189-5bea29eacf7e" />
 
@@ -37,7 +37,7 @@ hydra -l lp01 -P rockyou.txt ssh://192.168.1.154 -t 4 -V
 
 ## Detection
 
-Wazuh caught it within seconds. Alert count jumped from 71 baseline alerts to 197 (both in the last 24 hours view), with **131 authentication failures** — compared to zero before the attack started.
+Wazuh caught it within seconds. Alert count jumped from 71 baseline alerts to 197 (both in the last 24 hours view), with **131 authentication failures**, up from zero before the attack started.
 
 <img width="1919" height="1079" alt="Wazuh baseline before the attack" src="https://github.com/user-attachments/assets/a0174052-8b85-4317-8260-398af0e67d08" />
 
@@ -47,11 +47,11 @@ Wazuh caught it within seconds. Alert count jumped from 71 baseline alerts to 19
 
 **Rules that fired:**
 
-- Rule 5760 — `sshd: authentication failed` (level 5)
-- Rule 2501 — `syslog: User authentication failure` (level 5)
-- Rule 2502 — `syslog: User missed the password more than one time` (level 10)
-- Rule 5758 — `Maximum authentication attempts exceeded` (level 8)
-- Rule 5557 — `unix_chkpwd: Password check failed` (level 5)
+- Rule 5760: `sshd: authentication failed` (level 5)
+- Rule 2501: `syslog: User authentication failure` (level 5)
+- Rule 2502: `syslog: User missed the password more than one time` (level 10)
+- Rule 5758: `Maximum authentication attempts exceeded` (level 8)
+- Rule 5557: `unix_chkpwd: Password check failed` (level 5)
 
 **MITRE ATT&CK:** T1110 (Brute Force), T1110.001 (Password Guessing), T1021 (Remote Services)
 
@@ -76,10 +76,10 @@ I clicked into a raw alert in the Wazuh Events tab to confirm the source. Here's
 
 A few things stood out during the investigation:
 
-- The failures landed within the same few seconds, many with **identical timestamps** — that's not a human mistyping a password, that's an automated tool firing parallel connections simultaneously
-- 131 failures in a few seconds is not normal — legitimate users don't fail that many times that fast
-- Every single failure came from **one source IP** — a real distributed attack would come from many IPs to avoid detection
-- `d01` was already defending itself — SSH's `MaxAuthTries` was kicking Hydra's connections before it could get through many attempts, which showed up in Hydra's output as "Connection reset by peer"
+- The failures landed within the same few seconds, many with **identical timestamps**. A person mistyping a password can't do that, so it was an automated tool firing parallel connections
+- 131 failures in a few seconds is not normal. Real users don't fail that many times that fast
+- Every failure came from **one source IP**. A real distributed attack would use many IPs to avoid detection
+- `d01` was already defending itself. SSH's `MaxAuthTries` was kicking Hydra's connections before it could get through many attempts, which showed up in Hydra's output as "Connection reset by peer"
 
 
 
@@ -97,20 +97,20 @@ A few things stood out during the investigation:
 
 ## Lessons Learned
 
-- `MaxAuthTries` and a strong password policy stopped this before it got anywhere — defense-in-depth works
+- `MaxAuthTries` and a strong password policy stopped this before it got anywhere, so the layered defenses did their job
 - One failed login is noise. 131 simultaneous failures from one IP is a signal. That distinction is the core of alert triage
-- Real brute force attacks succeed against weak credentials, disabled rate limiting, or servers exposed directly to the internet — none of those applied here
-- Reviewing baseline alerts before the attack (71 alerts, all benign install-time activity) gave me the context to know what normal looked like — without that, separating noise from signal is much harder
+- Real brute force attacks succeed against weak credentials, disabled rate limiting, or servers exposed directly to the internet. None of those applied here
+- Reviewing baseline alerts before the attack (71 alerts, all benign install-time activity) gave me the context to know what normal looked like. Without that, separating noise from signal is much harder
 
 
 
 ## Tools Used
 
-- **Wazuh 4.14.5** — SIEM, alert detection and investigation
-- **Hydra v9.6** — SSH brute force simulation  
-- **rockyou.txt** — password wordlist, 14.3M entries
-- **WSL2 on Windows 11** — attacker environment
-- **Ubuntu Server 24.04** — target host (d01)
+- Wazuh 4.14.5: SIEM, alert detection and investigation
+- Hydra v9.6: SSH brute force simulation  
+- rockyou.txt: password wordlist, 14.3M entries
+- WSL2 on Windows 11: attacker environment
+- Ubuntu Server 24.04: target host (d01)
 
 ---
 

@@ -15,9 +15,9 @@ Reading about alerts only gets you so far. I wanted to run a SIEM myself: instal
 
 ## Environment
 
-- **Target / SIEM host:** Ubuntu Server 24.04 (hostname d01), Wazuh 4.14.5 all-in-one (manager, indexer, dashboard)
-- **Attacker:** Windows 11 PC running WSL2 (Ubuntu) on the same home network
-- **Network:** home LAN only, no external exposure
+- Target and SIEM host: Ubuntu Server 24.04 (hostname d01), Wazuh 4.14.5 all-in-one (manager, indexer, dashboard)
+- Attacker: Windows 11 PC running WSL2 (Ubuntu) on the same home network
+- Network: home LAN only, no external exposure
 
 Full setup notes are in [01-lab-architecture](01-lab-architecture/Setup.md).
 
